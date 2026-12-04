@@ -23,11 +23,13 @@ const DATASET_CONTENT_PATH = path.join(
   'content',
   'datasets',
 );
-const TOPIC_CONTENT_PATH = path.join(
+const TOPIC_CONTENT_PATH = path.join(process.cwd(), 'app', 'content', 'topics');
+
+const DATASET_INFO_CONTENT_PATH = path.join(
   process.cwd(),
   'app',
   'content',
-  'topics',
+  'dataset-information',
 );
 
 const md = markdownit();
@@ -151,6 +153,14 @@ export function getTopicsMetadata(): StoryMetadata[] {
 
 export function getTopics() {
   return getMDXData(TOPIC_CONTENT_PATH) as StoryWithContent[];
+}
+
+export function getDatasetInformationMetadata(): StoryMetadata[] {
+  return getMDXMetaData(DATASET_INFO_CONTENT_PATH) as StoryMetadata[];
+}
+
+export function getDatasetInformation() {
+  return getMDXData(DATASET_INFO_CONTENT_PATH) as StoryWithContent[];
 }
 
 export function getDatasetsMetadata(): DatasetMetadata[] {

@@ -5,6 +5,7 @@ import { PageHeader } from '@lib';
 import { NavItem } from '@lib';
 import {
   DATASET_CATALOG_PATH,
+  DATASET_INFO_PATH,
   EXPLORATION_PATH,
   STORY_HUB_PATH,
   TOPICS_PATH,
@@ -31,12 +32,17 @@ export const navItems: NavItem[] = [
     type: 'internalLink',
   },
   {
+    id: 'dataset-information',
+    title: 'Dataset Information',
+    to: `/${DATASET_INFO_PATH}`,
+    type: 'internalLink',
+  },
+  {
     id: 'exploration',
     title: 'Exploration',
     to: `/${EXPLORATION_PATH}`,
     type: 'internalLink',
-  },  
-
+  },
 ];
 
 export const subNavItems: NavItem[] = [
