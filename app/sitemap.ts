@@ -1,9 +1,14 @@
-import { getDatasetsMetadata, getStoriesMetadata } from 'app/content/utils/mdx';
+import {
+  getDatasetInformationMetadata,
+  getDatasetsMetadata,
+  getStoriesMetadata,
+} from 'app/content/utils/mdx';
 
 export const baseUrl = process.env.DOMAIN_PROD;
 
 import {
   DATASET_CATALOG_PATH,
+  DATASET_INFO_PATH,
   EXPLORATION_PATH,
   STORY_HUB_PATH,
 } from './config';
@@ -20,9 +25,14 @@ export default async function sitemap() {
     lastModified: post.metadata.pubDate,
   }));
 
+  const datasetInformation = getDatasetInformationMetadata().map((post) => ({
+    url: `${baseUrl}/${DATASET_INFO_PATH}/${post.slug}`,
+  }));
+
   const routes = [
     '',
     DATASET_CATALOG_PATH,
+    DATASET_INFO_PATH,
     EXPLORATION_PATH,
     STORY_HUB_PATH,
     ...additionalRoutes,
@@ -31,5 +41,5 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split('T')[0],
   }));
 
-  return [...routes, ...datasets, ...stories];
+  return [...routes, ...datasets, ...stories, ...datasetInformation];
 }
